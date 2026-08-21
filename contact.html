@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concierge &amp; Flagship Boutiques | MAMOONA</title>
+  <meta name="description" content="Contact the MAMOONA luxury couture concierge for bespoke bridal inquiries, custom measurements, and boutique appointments.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page-category="contact">
+
+  <div class="announcement-bar">
+    <span>✨ COMPLIMENTARY WORLDWIDE EXPRESS SHIPPING ON ORDERS OVER RS. 25,000</span>
+    <span class="separator" style="opacity: 0.4;">|</span>
+    <span>USE CODE: <strong class="gold-highlight">MAMOONA10</strong> FOR 10% ATELIER PRIVILEGE</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container-custom">
+      <div class="header-inner">
+        <button class="icon-btn mobile-menu-toggle" style="font-size: 22px;" aria-label="Open menu" data-open-nav-drawer>
+          <i class="bi bi-list"></i>
+        </button>
+
+        <nav class="nav-links">
+          <a href="index.html" class="nav-item-link">Home</a>
+          <a href="womens.html" class="nav-item-link">Women's</a>
+          <a href="mens.html" class="nav-item-link">Men's</a>
+          <a href="new-arrivals.html" class="nav-item-link">New Arrivals</a>
+          <a href="about.html" class="nav-item-link">Atelier</a>
+          <a href="contact.html" class="nav-item-link active">Concierge</a>
+        </nav>
+
+        <a href="index.html" class="brand-logo">
+          <span class="brand-logo-text">MAMOONA</span>
+          <span class="brand-tagline">HAUTE COUTURE</span>
+        </a>
+
+        <div class="header-actions">
+          <select class="currency-select" aria-label="Select currency">
+            <option value="PKR">PKR (Rs.)</option>
+            <option value="USD">USD ($)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="AED">AED</option>
+          </select>
+
+          <button class="icon-btn" data-open-search title="Search"><i class="bi bi-search" style="font-size: 18px;"></i></button>
+          <button class="icon-btn" data-open-wishlist title="Wishlist"><i class="bi bi-heart" style="font-size: 19px;"></i><span class="badge-count wishlist-count-badge" style="display: none;">0</span></button>
+          <button class="icon-btn" data-open-cart title="Cart"><i class="bi bi-bag" style="font-size: 19px;"></i><span class="badge-count cart-count-badge" style="display: none;">0</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section style="background: var(--color-bg-dark); color: #fff; padding: 70px 0 60px; text-align: center;">
+    <div class="container-custom">
+      <span class="section-tag" style="color: var(--color-gold);">Personalized Patron Services</span>
+      <h1 style="font-size: 44px; font-family: var(--font-serif); color: #fff; margin-bottom: 16px;">Atelier Concierge &amp; Boutiques</h1>
+      <p style="color: #bbb; max-width: 600px; margin: 0 auto; font-size: 15.5px;">
+        Connect with our haute couture stylists for bespoke bridal appointments, sizing consultations, and worldwide order inquiries.
+      </p>
+    </div>
+  </section>
+
+  <main class="py-5">
+    <div class="container-custom py-3">
+      <div class="row g-5">
+        
+        <!-- Contact Form (Left) -->
+        <div class="col-lg-7">
+          <div style="background: #fff; border: 1px solid var(--color-border); border-radius: 4px; padding: 40px;">
+            <span class="section-tag">Send a Message</span>
+            <h2 style="font-size: 28px; font-family: var(--font-serif); margin-bottom: 24px;">Atelier Inquiry Form</h2>
+
+            <form id="contact-inquiry-form">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Your Name *</label>
+                  <input type="text" id="contact-name" required placeholder="e.g. Zara Ahmed" class="form-control" style="font-size: 13.5px; padding: 12px 14px; border-radius: 2px;">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Email Address *</label>
+                  <input type="email" id="contact-email" required placeholder="e.g. zara@domain.com" class="form-control" style="font-size: 13.5px; padding: 12px 14px; border-radius: 2px;">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Telephone Number</label>
+                  <input type="tel" id="contact-phone" placeholder="e.g. +92 300 0000000" class="form-control" style="font-size: 13.5px; padding: 12px 14px; border-radius: 2px;">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Subject</label>
+                  <select id="contact-subject" class="form-select" style="font-size: 13.5px; padding: 12px 14px; border-radius: 2px;">
+                    <option value="Bespoke Bridal Consultation">Bespoke Bridal Consultation</option>
+                    <option value="Custom Size / Measurement Request">Custom Size / Measurement Request</option>
+                    <option value="Order Status & Tracking">Order Status &amp; Tracking</option>
+                    <option value="International DHL Shipping">International DHL Shipping</option>
+                    <option value="General Inquiries">General Inquiries</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Message *</label>
+                  <textarea id="contact-message" rows="5" required placeholder="How may our atelier consultants assist you today?" class="form-control" style="font-size: 13.5px; padding: 12px 14px; border-radius: 2px;"></textarea>
+                </div>
+                <div class="col-12 mt-4">
+                  <button type="submit" id="contact-submit-btn" class="btn-gold" style="padding: 14px 36px; font-size: 12px;">
+                    <i class="bi bi-send"></i> Submit Concierge Request
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Boutiques & Info (Right) -->
+        <div class="col-lg-5">
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            
+            <!-- Flagship Lahore -->
+            <div style="background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 4px; padding: 28px;">
+              <h4 style="font-size: 18px; font-family: var(--font-serif); margin-bottom: 12px; color: var(--color-gold);">
+                <i class="bi bi-geo-alt-fill me-2"></i> Flagship Atelier — Lahore
+              </h4>
+              <p style="font-size: 13.5px; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 8px;">
+                14-C Gulberg III, M.M. Alam Road, Lahore, Punjab, Pakistan
+              </p>
+              <div style="font-size: 13px; color: var(--color-text-main); font-weight: 600;">
+                <div><i class="bi bi-telephone me-2 text-muted"></i> +92 317 1954797 (Concierge Desk)</div>
+                <div class="mt-1"><i class="bi bi-clock me-2 text-muted"></i> Mon – Sat: 11:00 AM – 9:00 PM (PKT)</div>
+              </div>
+            </div>
+
+            <!-- Okara Office -->
+            <div style="background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 4px; padding: 28px;">
+              <h4 style="font-size: 18px; font-family: var(--font-serif); margin-bottom: 12px; color: var(--color-gold);">
+                <i class="bi bi-geo-alt-fill me-2"></i> Atelier Boutique — Okara
+              </h4>
+              <p style="font-size: 13.5px; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 8px;">
+                Okara, Punjab, Pakistan
+              </p>
+              <div style="font-size: 13px; color: var(--color-text-main); font-weight: 600;">
+                <div><i class="bi bi-telephone me-2 text-muted"></i> +92 317 1954797 (Boutique Concierge)</div>
+                <div class="mt-1"><i class="bi bi-clock me-2 text-muted"></i> Mon – Sat: 11:00 AM – 9:00 PM (PKT)</div>
+              </div>
+            </div>
+
+            <!-- Direct Email & WhatsApp -->
+            <div style="background: var(--color-bg-dark); color: #fff; border-radius: 4px; padding: 28px;">
+              <h4 style="font-size: 18px; font-family: var(--font-serif); color: #fff; margin-bottom: 12px;">
+                <i class="bi bi-headset me-2" style="color:var(--color-gold);"></i> 24/7 VIP Global Concierge Desk
+              </h4>
+              <p style="font-size: 13px; color: #a8a297; margin-bottom: 14px;">
+                For patrons requiring private virtual appointments or styling assistance:
+              </p>
+              <div style="font-size: 13.5px;">
+                <div>Email: <strong style="color:var(--color-gold);">concierge@Mamoona.com</strong></div>
+                <div class="mt-1">WhatsApp Concierge: <strong style="color:#fff;">03171954797 (+923171954797)</strong></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container-custom">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-logo-title">MAMOONA</div>
+          <p style="font-size: 13.5px; line-height: 1.8; color: #a8a297; margin-bottom: 24px;">
+            The pinnacle of South Asian haute couture. Handcrafting bespoke heirlooms, luxury formals, and royal men's attire for patrons across 45+ countries.
+          </p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="womens.html">Women's Couture</a></li>
+            <li><a href="mens.html">Men's Royal Pret</a></li>
+            <li><a href="new-arrivals.html">New Arrivals</a></li>
+            <li><a href="womens.html?cat=Kids">Kids Collection</a></li>
+            <li><a href="mens.html?cat=Shoes">Footwear &amp; Shoes</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading">Client Care</h4>
+          <ul class="footer-links">
+            <li><a href="returns.html" style="color:var(--color-gold); font-weight:600;">Return / Exchange</a></li>
+            <li><a href="about.html">Our Atelier Story</a></li>
+            <li><a href="contact.html">Concierge Inquiries</a></li>
+            <li><a href="size-guide.html">Size &amp; Fit Guide</a></li>
+            <li><a href="shipping-returns.html">Shipping &amp; Returns</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h4 class="footer-heading">VIP Atelier Guild</h4>
+          <p style="font-size: 13.5px; color: #a8a297; margin-bottom: 16px;">
+            Subscribe to receive private seasonal lookbooks and 10% welcome privilege.
+          </p>
+          <form id="footer-newsletter-form" style="display: flex; gap: 8px;">
+            <input type="email" required placeholder="Enter email address" style="flex: 1; padding: 12px 16px; border: 1px solid #333; background: #141414; color: #fff; font-size: 13px; outline: none; border-radius: 2px;">
+            <button type="submit" class="btn-gold" style="padding: 12px 20px; font-size: 11px;">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 MAMOONA Haute Couture. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data-fallback.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contact-inquiry-form');
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById('contact-submit-btn');
+          btn.disabled = true;
+          btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Submitting...`;
+
+          const payload = {
+            name: document.getElementById('contact-name').value.trim(),
+            email: document.getElementById('contact-email').value.trim(),
+            phone: document.getElementById('contact-phone').value.trim(),
+            subject: document.getElementById('contact-subject').value,
+            message: document.getElementById('contact-message').value.trim()
+          };
+
+          const res = await VT_API.submitContact(payload);
+          btn.disabled = false;
+          btn.innerHTML = `<i class="bi bi-send"></i> Submit Concierge Request`;
+
+          if (res.success) {
+            showToast(res.message, 'success');
+            form.reset();
+          } else {
+            showToast(res.message || 'Submission failed', 'error');
+          }
+        });
+      }
+    });
+  </script>
+
+  
+</body>
+</html>

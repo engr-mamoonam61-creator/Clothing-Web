@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Men's Royal Haute Couture Collection | MAMOONA</title>
+  <meta name="description" content="Explore the MAMOONA Men's Royal Collection: handcrafted Jamawar sherwanis, luxury raw silk kurtas, tailored shalwar kameez, and banarasi waistcoats.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5.3 & Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page-category="mens">
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span>✨ COMPLIMENTARY WORLDWIDE EXPRESS SHIPPING ON ORDERS OVER RS. 25,000</span>
+    <span class="separator" style="opacity: 0.4;">|</span>
+    <span>USE CODE: <strong class="gold-highlight">MAMOONA10</strong> FOR 10% ATELIER PRIVILEGE</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container-custom">
+      <div class="header-inner">
+        <button class="icon-btn mobile-menu-toggle" style="font-size: 22px;" aria-label="Open menu">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <nav class="nav-links">
+          <a href="index.html" class="nav-item-link">Home</a>
+          <a href="womens.html" class="nav-item-link">Women's</a>
+          <a href="mens.html" class="nav-item-link active">Men's</a>
+          <a href="new-arrivals.html" class="nav-item-link">New Arrivals</a>
+          <a href="about.html" class="nav-item-link">Atelier</a>
+          <a href="contact.html" class="nav-item-link">Concierge</a>
+        </nav>
+
+        <a href="index.html" class="brand-logo">
+          <span class="brand-logo-text">MAMOONA</span>
+          <span class="brand-tagline">HAUTE COUTURE</span>
+        </a>
+
+        <div class="header-actions">
+          <select class="currency-select" aria-label="Select currency">
+            <option value="PKR">PKR (Rs.)</option>
+            <option value="USD">USD ($)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="AED">AED</option>
+          </select>
+
+          <button class="icon-btn" data-open-search title="Search" aria-label="Search">
+            <i class="bi bi-search" style="font-size: 18px;"></i>
+          </button>
+
+          <button class="icon-btn" data-open-wishlist title="Wishlist" aria-label="Wishlist">
+            <i class="bi bi-heart" style="font-size: 19px;"></i>
+            <span class="badge-count wishlist-count-badge" style="display: none;">0</span>
+          </button>
+
+          <button class="icon-btn" data-open-cart title="Cart" aria-label="Cart">
+            <i class="bi bi-bag" style="font-size: 19px;"></i>
+            <span class="badge-count cart-count-badge" style="display: none;">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section style="background: var(--color-bg-dark); color: #fff; padding: 60px 0 50px; text-align: center; position: relative;">
+    <div class="container-custom">
+      <span class="section-tag" style="color: var(--color-gold);">Regal Sartorial Elegance</span>
+      <h1 style="font-size: 42px; font-family: var(--font-serif); color: #fff; margin-bottom: 12px;">Men's Royal Collection</h1>
+      <p style="color: #bbb; max-width: 600px; margin: 0 auto; font-size: 15px;">
+        Handcrafted Jamawar sherwanis, pure silk kurtas, tailored ceremonial waistcoats, and premium linen suits.
+      </p>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section class="py-5">
+    <div class="container-custom py-2">
+      
+      <!-- Category Pills Bar -->
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px;">
+        <button class="btn-outline-gold active" data-filter-category="All" style="border-radius: 30px; padding: 8px 20px; font-size: 11.5px;">All Men's</button>
+        <button class="btn-outline-gold" data-filter-category="Luxury Kurta" style="border-radius: 30px; padding: 8px 20px; font-size: 11.5px;">Luxury Kurta</button>
+        <button class="btn-outline-gold" data-filter-category="Sherwani" style="border-radius: 30px; padding: 8px 20px; font-size: 11.5px;">Royal Sherwanis</button>
+        <button class="btn-outline-gold" data-filter-category="Shalwar Kameez" style="border-radius: 30px; padding: 8px 20px; font-size: 11.5px;">Shalwar Kameez</button>
+        <button class="btn-outline-gold" data-filter-category="Casual Pret" style="border-radius: 30px; padding: 8px 20px; font-size: 11.5px;">Casual Pret</button>
+        <button class="btn-outline-gold" data-filter-category="Formal Waistcoat Sets" style="border-radius: 30px; padding: 8px 20px; font-size: 11.5px;">Formal Waistcoats</button>
+        <button class="btn-outline-gold" data-filter-category="Linen Collection" style="border-radius: 30px; padding: 8px 20px; font-size: 11.5px;">Linen &amp; Summer</button>
+      </div>
+
+      <!-- Filters & Sorting Control Bar -->
+      <div style="background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 4px; padding: 18px 24px; margin-bottom: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        
+        <!-- Left: Search & Sizes -->
+        <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+          <div style="position: relative; width: 220px;">
+            <input type="text" id="catalog-search-input" placeholder="Search men's designs..." style="width: 100%; padding: 8px 12px 8px 32px; border: 1px solid var(--color-border); border-radius: 2px; font-size: 12.5px; outline: none; background: #fff;">
+            <i class="bi bi-search" style="position: absolute; left: 10px; top: 9px; font-size: 13px; color: var(--color-text-muted);"></i>
+          </div>
+
+          <!-- Size Pills -->
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--color-text-muted);">Size:</span>
+            <button class="btn-outline-gold active" data-filter-size="All" style="padding: 4px 10px; font-size: 11px;">All</button>
+            <button class="btn-outline-gold" data-filter-size="S" style="padding: 4px 10px; font-size: 11px;">S</button>
+            <button class="btn-outline-gold" data-filter-size="M" style="padding: 4px 10px; font-size: 11px;">M</button>
+            <button class="btn-outline-gold" data-filter-size="L" style="padding: 4px 10px; font-size: 11px;">L</button>
+            <button class="btn-outline-gold" data-filter-size="XL" style="padding: 4px 10px; font-size: 11px;">XL</button>
+            <button class="btn-outline-gold" data-filter-size="XXL" style="padding: 4px 10px; font-size: 11px;">XXL</button>
+          </div>
+        </div>
+
+        <!-- Right: Price Range & Sort -->
+        <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--color-text-muted);">Max Price:</span>
+            <input type="range" id="price-range-slider" min="5000" max="100000" step="5000" value="100000" style="accent-color: var(--color-gold); width: 110px;">
+            <span id="price-range-display" style="font-size: 12px; font-weight: 700;">Rs. 100,000</span>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <select id="catalog-sort-select" class="currency-select" style="padding: 8px 14px; font-size: 12px;">
+              <option value="featured">Sort by: Featured</option>
+              <option value="newest">Sort by: New Arrivals</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+          </div>
+
+          <button id="catalog-reset-filters" style="border: none; background: none; color: var(--color-gold); font-size: 11.5px; font-weight: 700; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Results Count Bar -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 13px; color: var(--color-text-muted);">
+        <span>Showing <strong id="catalog-results-count" style="color: var(--color-text-main);">30 Designs</strong></span>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="catalog-products-grid" class="products-grid-catalog" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px;">
+        <!-- Injected via catalog.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container-custom">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-logo-title">MAMOONA</div>
+          <p style="font-size: 13.5px; line-height: 1.8; color: #a8a297; margin-bottom: 24px;">
+            The pinnacle of South Asian haute couture. Handcrafting bespoke heirlooms, luxury formals, and royal men's attire for patrons across 45+ countries.
+          </p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="womens.html">Women's Couture</a></li>
+            <li><a href="mens.html">Men's Royal Pret</a></li>
+            <li><a href="new-arrivals.html">New Arrivals</a></li>
+            <li><a href="mens.html">Royal Sherwanis</a></li>
+            <li><a href="mens.html">Luxury Kurtas</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading">Client Care</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">Our Atelier Story</a></li>
+            <li><a href="contact.html">Concierge Inquiries</a></li>
+            <li><a href="size-guide.html">Size &amp; Fit Guide</a></li>
+            <li><a href="returns.html" style="color:var(--color-gold); font-weight:600;">Return / Exchange</a></li>
+            <li><a href="shipping-returns.html">Shipping &amp; Returns</a></li>
+            <li><a href="faq.html">Patron FAQs</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h4 class="footer-heading">VIP Atelier Guild</h4>
+          <p style="font-size: 13.5px; color: #a8a297; margin-bottom: 16px;">
+            Subscribe to receive private seasonal lookbooks and 10% welcome privilege.
+          </p>
+          <form id="footer-newsletter-form" style="display: flex; gap: 8px;">
+            <input type="email" required placeholder="Enter email address" style="flex: 1; padding: 12px 16px; border: 1px solid #333; background: #141414; color: #fff; font-size: 13px; outline: none; border-radius: 2px;">
+            <button type="submit" class="btn-gold" style="padding: 12px 20px; font-size: 11px;">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 MAMOONA Haute Couture. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawers & Modals -->
+  <div class="drawer-backdrop" id="cart-drawer-backdrop"></div>
+  <div class="drawer-panel" id="cart-drawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title"><i class="bi bi-bag me-2" style="color:var(--color-gold);"></i> Shopping Bag</h3>
+      <button class="icon-btn" data-close-cart><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-items"></div>
+    <div class="drawer-footer" id="cart-drawer-footer" style="display: none;">
+      <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 16px;">
+        <span>Subtotal:</span>
+        <span id="cart-drawer-subtotal" style="color: var(--color-gold);">Rs. 0</span>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <a href="cart.html" class="btn-dark flex-fill text-center py-2">View Bag</a>
+        <a href="checkout.html" class="btn-gold flex-fill text-center py-2">Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="wishlist-drawer-backdrop"></div>
+  <div class="drawer-panel" id="wishlist-drawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title"><i class="bi bi-heart me-2" style="color:var(--color-rose);"></i> My Wishlist</h3>
+      <button class="icon-btn" data-close-wishlist><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="drawer-body" id="wishlist-drawer-items"></div>
+  </div>
+
+  <div class="search-modal-backdrop" id="search-modal">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <i class="bi bi-search" style="color:var(--color-gold); font-size:22px;"></i>
+        <input type="text" id="search-input" placeholder="Search men's sherwanis, kurtas, waistcoats...">
+        <button class="icon-btn" id="search-close"><i class="bi bi-x-lg" style="font-size:20px;"></i></button>
+      </div>
+      <div id="search-results" style="max-height: 480px; overflow-y: auto; padding: 12px 24px;"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data-fallback.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/catalog.js"></script>
+
+  
+</body>
+</html>
