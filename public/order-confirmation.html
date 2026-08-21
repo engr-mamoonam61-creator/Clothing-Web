@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed | MAMOONA</title>
+  <meta name="description" content="Thank you for your MAMOONA order. Your haute couture order details and invoice.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container-custom">
+      <div class="header-inner">
+        <a href="index.html" class="brand-logo mx-auto">
+          <span class="brand-logo-text">MAMOONA</span>
+          <span class="brand-tagline">HAUTE COUTURE</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-5" style="background: var(--color-bg-secondary); min-height: 80vh;">
+    <div class="container-custom py-4">
+      <div id="confirmation-card-wrapper" style="max-width: 800px; margin: 0 auto; background: #fff; border: 1px solid var(--color-border); border-radius: 4px; padding: 48px; box-shadow: var(--shadow-md);">
+        
+        <!-- Header Check -->
+        <div style="text-align: center; margin-bottom: 36px;">
+          <div style="width: 70px; height: 70px; border-radius: 50%; background: var(--color-gold-light); color: var(--color-gold); display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 16px;">
+            <i class="bi bi-patch-check-fill"></i>
+          </div>
+          <span class="section-tag">Haute Couture Order Confirmed</span>
+          <h1 style="font-size: 34px; font-family: var(--font-serif); margin-bottom: 8px;">Thank You for Your Patronage</h1>
+          <p style="color: var(--color-text-muted); font-size: 14.5px;">
+            Your bespoke parcel is now scheduled with our master atelier artisans.
+          </p>
+          <div style="display: inline-block; background: var(--color-bg-secondary); border: 1px dashed var(--color-gold); padding: 8px 24px; border-radius: 4px; margin-top: 12px;">
+            <span style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--color-text-muted); letter-spacing: 1px;">Order Reference:</span>
+            <strong id="confirm-order-id" style="font-size: 16px; font-family: var(--font-serif); color: var(--color-gold); margin-left: 8px;">VT-ORD-92841</strong>
+          </div>
+        </div>
+
+        <!-- Invoice Details Box -->
+        <div id="invoice-details-content" style="border-top: 1px solid var(--color-border); padding-top: 28px; margin-bottom: 36px;">
+          <!-- Injected via script -->
+        </div>
+
+        <!-- Actions -->
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <button onclick="window.print()" class="btn-dark" style="padding: 12px 28px; font-size: 12px;">
+            <i class="bi bi-printer"></i> Print Invoice Receipt
+          </button>
+          <a href="index.html" class="btn-gold" style="padding: 12px 28px; font-size: 12px;">
+            <i class="bi bi-house"></i> Return to Homepage
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer py-4" style="background: var(--color-bg-dark); color: #888; text-align: center; font-size: 12px;">
+    <div class="container-custom">
+      &copy; 2026 MAMOONA Haute Couture. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Trigger celebration confetti
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 90,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#c5993a', '#b76e79', '#0a0a0a', '#ffffff']
+        });
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryId = urlParams.get('id');
+
+      const lastOrder = JSON.parse(sessionStorage.getItem('vt_last_order') || 'null');
+      const orderIdEl = document.getElementById('confirm-order-id');
+      const invoiceEl = document.getElementById('invoice-details-content');
+
+      const orderId = queryId || (lastOrder ? lastOrder.orderId : 'VT-' + Date.now().toString().slice(-6));
+      if (orderIdEl) orderIdEl.innerText = orderId;
+
+      if (invoiceEl) {
+        if (lastOrder) {
+          const cust = lastOrder.customer || {};
+          const items = lastOrder.items || [];
+          const curr = lastOrder.currency || 'PKR';
+          const symbol = curr === 'PKR' ? 'Rs. ' : (curr === 'USD' ? '$' : (curr === 'GBP' ? '£' : 'AED '));
+
+          invoiceEl.innerHTML = `
+            <div class="row g-4 mb-4" style="font-size: 13.5px;">
+              <div class="col-md-6">
+                <h5 style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--color-gold); margin-bottom: 8px;">Patron &amp; Shipping Details</h5>
+                <div style="font-weight: 700; font-family: var(--font-serif); font-size: 16px;">${cust.fullName || cust.name || 'Valued Patron'}</div>
+                <div style="color: var(--color-text-muted);">${cust.email || ''} | ${cust.phone || ''}</div>
+                <div style="color: var(--color-text-muted); margin-top: 4px;">${cust.address || ''}, ${cust.city || ''}, ${cust.country || 'Pakistan'}</div>
+              </div>
+              <div class="col-md-6 text-md-end">
+                <h5 style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--color-gold); margin-bottom: 8px;">Order Logistics</h5>
+                <div>Payment Method: <strong>${lastOrder.paymentMethod || 'Cash on Delivery'}</strong></div>
+                <div>Status: <span class="badge bg-success" style="font-size: 11px;">Confirmed</span></div>
+                <div style="color: var(--color-text-muted); font-size: 12px; margin-top: 4px;">Estimated Atelier Delivery: 3-5 Business Days</div>
+              </div>
+            </div>
+
+            <div class="table-responsive mb-3">
+              <table class="table align-middle" style="font-size: 13px;">
+                <thead style="background: var(--color-bg-secondary); font-size: 11px; text-transform: uppercase;">
+                  <tr>
+                    <th>Item Description</th>
+                    <th>Size &amp; Color</th>
+                    <th class="text-center">Qty</th>
+                    <th class="text-end">Subtotal</th>
+                    <th class="text-center">Exchange Privilege</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${items.map(it => {
+                    const prod = it.product || it;
+                    const pId = prod.id || it.id || 'unknown';
+                    const pName = prod.name || it.name || 'Haute Couture Piece';
+                    const pImg = prod.image || it.image || '';
+
+                    const exchange = vtStore.getExchangeForOrderItem(orderId, pId);
+                    let exchangeActionHtml = '';
+
+                    if (exchange) {
+                      let badgeClass = 'bg-warning text-dark';
+                      if (exchange.status === 'Approved') badgeClass = 'bg-success';
+                      if (exchange.status === 'Rejected') badgeClass = 'bg-danger';
+                      if (exchange.status === 'Shipped' || exchange.status === 'Completed') badgeClass = 'bg-info text-dark';
+                      exchangeActionHtml = `<span class="badge ${badgeClass}" style="font-size:11px; padding:6px 10px;" title="Requested on ${new Date(exchange.requestedAt || exchange.createdAt).toLocaleDateString()}"><i class="bi bi-arrow-repeat me-1"></i>${exchange.status}</span>`;
+                    } else {
+                      const safeName = pName.replace(/'/g, "\\'");
+                      exchangeActionHtml = `
+                        <button onclick="openExchangeModal('${orderId}', '${pId}', '${safeName}', '${pImg}')" class="btn-outline-gold py-1 px-2" style="font-size: 10.5px; border-radius: 2px;">
+                          <i class="bi bi-arrow-repeat me-1"></i> Request Exchange
+                        </button>
+                      `;
+                    }
+
+                    return `
+                      <tr>
+                        <td>
+                          <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="${pImg}" style="width:40px; height:50px; object-fit:cover; border-radius:2px;">
+                            <span style="font-weight:700; font-family:var(--font-serif);">${pName}</span>
+                          </div>
+                        </td>
+                        <td>${it.selectedSize || it.size || 'M'} / ${it.selectedColor || it.color || 'Standard'}</td>
+                        <td class="text-center">${it.quantity || it.qty || 1}</td>
+                        <td class="text-end font-monospace">${symbol}${((prod.price || it.price || 0) * (it.quantity || it.qty || 1)).toLocaleString()}</td>
+                        <td class="text-center">${exchangeActionHtml}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+                <tfoot style="border-top: 2px solid var(--color-border); font-weight: 700;">
+                  <tr>
+                    <td colspan="4" class="text-end">Grand Total (${curr}):</td>
+                    <td class="text-end" style="color: var(--color-gold); font-size: 16px;">${symbol}${(lastOrder.totalAmount || 0).toLocaleString()}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          `;
+        } else {
+          invoiceEl.innerHTML = `
+            <div style="text-align:center; padding: 20px; color: var(--color-text-muted); font-size: 14px;">
+              Your order confirmation receipt has been dispatched to your email address. Our atelier concierge will contact you for measurement verification.
+            </div>
+          `;
+        }
+      }
+    });
+
+    // Exchange Modal Opener
+    window.openExchangeModal = function(orderId, productId, productName, productImage) {
+      document.getElementById('exc-order-id').value = orderId;
+      document.getElementById('exc-product-id').value = productId;
+      document.getElementById('exc-item-name').innerText = productName;
+      document.getElementById('exc-item-img').src = productImage;
+      
+      const modalEl = document.getElementById('exchange-modal');
+      if (modalEl) {
+        const modal = new bootstrap.Modal(modalEl);
+        modal.show();
+      }
+    };
+
+    // Exchange Request Submit Handler
+    document.addEventListener('submit', async (e) => {
+      if (e.target && e.target.id === 'exchange-request-form') {
+        e.preventDefault();
+        const orderId = document.getElementById('exc-order-id').value;
+        const productId = document.getElementById('exc-product-id').value;
+        const reason = document.getElementById('exc-reason-select').value;
+        const comments = document.getElementById('exc-comments-input').value.trim();
+
+        if (!reason) {
+          alert('Please select an exchange reason.');
+          return;
+        }
+
+        const res = await VT_API.submitExchange({ orderId, productId, reason, comments });
+        if (res.success) {
+          const modalEl = document.getElementById('exchange-modal');
+          if (modalEl) {
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) modal.hide();
+          }
+          alert('Your exchange request has been submitted successfully! Status: Requested');
+          window.location.reload();
+        } else {
+          alert(res.message || 'Could not submit exchange request.');
+        }
+      }
+    });
+  </script>
+
+  <!-- Exchange / Replace Order Modal -->
+  <div class="modal fade" id="exchange-modal" tabindex="-1" aria-labelledby="exchangeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius: 4px; border: 1px solid var(--color-border);">
+        <div class="modal-header" style="background: var(--color-bg-secondary); border-bottom: 1px solid var(--color-border);">
+          <h5 class="modal-title font-serif" id="exchangeModalLabel" style="font-size: 18px;">
+            <i class="bi bi-arrow-repeat me-2" style="color:var(--color-gold);"></i>Request Item Exchange / Replacement
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="exchange-request-form">
+          <div class="modal-body p-4">
+            <input type="hidden" id="exc-order-id">
+            <input type="hidden" id="exc-product-id">
+
+            <div style="display: flex; gap: 12px; align-items: center; background: var(--color-bg-secondary); padding: 12px; border-radius: 4px; margin-bottom: 20px; border: 1px solid var(--color-border-subtle);">
+              <img id="exc-item-img" src="" style="width: 44px; height: 56px; object-fit: cover; border-radius: 2px;">
+              <div>
+                <div id="exc-item-name" style="font-weight: 700; font-family: var(--font-serif); font-size: 14.5px;"></div>
+                <div style="font-size: 11.5px; color: var(--color-text-muted);">Standard 14-Day Atelier Privilege Exchange Policy</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="exc-reason-select" class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Select Exchange Reason *</label>
+              <select id="exc-reason-select" class="form-select" required style="font-size: 13px; border-color: var(--color-border);">
+                <option value="" disabled selected>-- Choose a reason --</option>
+                <option value="Wrong size">Wrong size (Need size adjustment)</option>
+                <option value="Wrong product received">Wrong product received</option>
+                <option value="Product doesn't fit">Product doesn't fit properly</option>
+                <option value="Damaged/defective item">Damaged / defective item</option>
+                <option value="Different product expected">Different product expected</option>
+                <option value="Other">Other reason</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="exc-comments-input" class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Additional Details / Preferred Replacement Size</label>
+              <textarea id="exc-comments-input" class="form-control" rows="3" placeholder="Please specify your desired replacement size or describe any issue..." style="font-size: 13px; border-color: var(--color-border);"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer" style="background: var(--color-bg-secondary); border-top: 1px solid var(--color-border);">
+            <button type="button" class="btn-dark py-2 px-3" data-bs-dismiss="modal" style="font-size: 11px;">Cancel</button>
+            <button type="submit" class="btn-gold py-2 px-4" style="font-size: 11px;">Submit Exchange Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  
+</body>
+</html>

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "VT-RET-493669",
+    "referenceId": "VT-RET-493669",
+    "customerName": "Fareeha Sultan",
+    "contactInfo": "fareeha@patron.pk",
+    "orderId": "VT-PROD-CHECK-99",
+    "purchaseDate": "2026-08-01",
+    "reason": "Damaged product",
+    "preferredAction": "Refund",
+    "comments": "Package arrived torn and fabric discoloured.",
+    "proofImage": null,
+    "proofImageOriginalName": null,
+    "status": "Under Review",
+    "createdAt": "2026-08-19T09:41:33.669Z"
+  },
+  {
+    "id": "VT-RET-041780",
+    "referenceId": "VT-RET-041780",
+    "customerName": "Fatima Noor",
+    "contactInfo": "fatima@velvetpatron.com",
+    "orderId": "VT-882194-555",
+    "purchaseDate": "2026-08-10",
+    "reason": "Size issue",
+    "preferredAction": "Exchange with same item",
+    "comments": "Requesting replacement in size Large.",
+    "proofImage": null,
+    "proofImageOriginalName": null,
+    "status": "Under Review",
+    "createdAt": "2026-08-19T09:34:01.780Z"
+  },
+  {
+    "id": "VT-RET-110093",
+    "referenceId": "VT-RET-110093",
+    "customerName": "Test Patron",
+    "contactInfo": "patron@example.com",
+    "orderId": "VT-999999-111",
+    "purchaseDate": "2026-08-15",
+    "reason": "Size issue",
+    "preferredAction": "Exchange with same item",
+    "comments": "Need size L instead of M",
+    "proofImage": null,
+    "proofImageName": null,
+    "status": "Under Review",
+    "createdAt": "2026-08-19T09:18:30.093Z"
+  }
+]

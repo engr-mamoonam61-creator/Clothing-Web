@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Service Return &amp; Exchange Request | MAMOONA</title>
+  <meta name="description" content="Submit a self-service return or exchange request for your MAMOONA luxury haute couture order. Fast, seamless online processing.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page-category="returns">
+
+  <div class="announcement-bar">
+    <span>✨ COMPLIMENTARY WORLDWIDE EXPRESS SHIPPING ON ORDERS OVER RS. 25,000</span>
+    <span class="separator" style="opacity: 0.4;">|</span>
+    <span>USE CODE: <strong class="gold-highlight">MAMOONA10</strong> FOR 10% ATELIER PRIVILEGE</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container-custom">
+      <div class="header-inner">
+        <button class="icon-btn mobile-menu-toggle" style="font-size: 22px;" aria-label="Open menu" data-open-nav-drawer>
+          <i class="bi bi-list"></i>
+        </button>
+
+        <nav class="nav-links">
+          <a href="index.html" class="nav-item-link">Home</a>
+          <a href="womens.html" class="nav-item-link">Women's</a>
+          <a href="mens.html" class="nav-item-link">Men's</a>
+          <a href="new-arrivals.html" class="nav-item-link">New Arrivals</a>
+          <a href="about.html" class="nav-item-link">Atelier</a>
+          <a href="contact.html" class="nav-item-link">Concierge</a>
+        </nav>
+
+        <a href="index.html" class="brand-logo">
+          <span class="brand-logo-text">MAMOONA</span>
+          <span class="brand-tagline">HAUTE COUTURE</span>
+        </a>
+
+        <div class="header-actions">
+          <select class="currency-select" aria-label="Select currency">
+            <option value="PKR">PKR (Rs.)</option>
+            <option value="USD">USD ($)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="AED">AED</option>
+          </select>
+
+          <button class="icon-btn" data-open-search title="Search"><i class="bi bi-search" style="font-size: 18px;"></i></button>
+          <button class="icon-btn" data-open-wishlist title="Wishlist"><i class="bi bi-heart" style="font-size: 19px;"></i><span class="badge-count wishlist-count-badge" style="display: none;">0</span></button>
+          <button class="icon-btn" data-open-cart title="Cart"><i class="bi bi-bag" style="font-size: 19px;"></i><span class="badge-count cart-count-badge" style="display: none;">0</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Header -->
+  <section style="background: var(--color-bg-dark); color: #fff; padding: 60px 0 50px; text-align: center; border-bottom: 1px solid rgba(197, 153, 58, 0.2);">
+    <div class="container-custom">
+      <span class="section-tag" style="color: var(--color-gold);">14-Day Complimentary Privilege</span>
+      <h1 style="font-size: clamp(30px, 4vw, 44px); font-family: var(--font-serif); color: #fff; margin-bottom: 12px;">Return &amp; Exchange Request</h1>
+      <p style="color: #bbb; max-width: 620px; margin: 0 auto; font-size: 15px; line-height: 1.6;">
+        Submit your self-service exchange or return request online. Our atelier concierge will review your details and process your request within 24–48 hours.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="py-5" style="background: #faf8f5;">
+    <div class="container-custom py-2" style="max-width: 960px;">
+      
+      <!-- Notification Banner -->
+      <div id="return-alert-box" style="display: none; margin-bottom: 24px;"></div>
+
+      <div class="row g-4">
+        <!-- Form Container -->
+        <div class="col-lg-8">
+          <div style="background: #fff; border: 1px solid var(--color-border); border-radius: 4px; padding: 36px 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-border-subtle); padding-bottom: 16px; margin-bottom: 24px;">
+              <div>
+                <span class="section-tag" style="margin-bottom: 4px;">Self-Service Portal</span>
+                <h2 style="font-size: 22px; font-family: var(--font-serif); margin: 0;">Request Form</h2>
+              </div>
+              <span style="font-size: 12px; color: var(--color-text-light); font-weight: 500;">* Required fields</span>
+            </div>
+
+            <form id="return-exchange-form" novalidate>
+              <div class="row g-3">
+                <!-- Customer Name -->
+                <div class="col-md-6">
+                  <label for="return-customer-name" class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Customer Name *</label>
+                  <input type="text" class="form-control" id="return-customer-name" required placeholder="e.g. Ayesha Malik" style="font-size: 13.5px; padding: 11px 14px; border-radius: 2px;">
+                  <div class="invalid-feedback" style="font-size: 11.5px;">Please provide your full name.</div>
+                </div>
+
+                <!-- Contact Email / Phone -->
+                <div class="col-md-6">
+                  <label for="return-contact-info" class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Contact Email / Phone *</label>
+                  <input type="text" class="form-control" id="return-contact-info" required placeholder="e.g. ayesha@example.com / +92 300..." style="font-size: 13.5px; padding: 11px 14px; border-radius: 2px;">
+                  <div class="invalid-feedback" style="font-size: 11.5px;">Please provide a valid email address or phone number.</div>
+                </div>
+
+                <!-- Order ID -->
+                <div class="col-md-6">
+                  <label for="return-order-id" class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Order ID *</label>
+                  <input type="text" class="form-control" id="return-order-id" required placeholder="e.g. VT-982143-412" style="font-size: 13.5px; padding: 11px 14px; border-radius: 2px; font-family: monospace;">
+                  <div class="invalid-feedback" style="font-size: 11.5px;">Please provide your Order ID.</div>
+                </div>
+
+                <!-- Purchase Date -->
+                <div class="col-md-6">
+                  <label for="return-purchase-date" class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Purchase Date *</label>
+                  <input type="date" class="form-control" id="return-purchase-date" required style="font-size: 13.5px; padding: 11px 14px; border-radius: 2px;">
+                  <div class="invalid-feedback" style="font-size: 11.5px;">Please select your purchase date.</div>
+                </div>
+
+                <!-- Reason for Request Dropdown -->
+                <div class="col-md-6">
+                  <label for="return-reason" class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Reason for Request *</label>
+                  <select class="form-select" id="return-reason" required style="font-size: 13.5px; padding: 11px 14px; border-radius: 2px;">
+                    <option value="" disabled selected>Select a reason...</option>
+                    <option value="Wrong item received">Wrong item received</option>
+                    <option value="Damaged product">Damaged product</option>
+                    <option value="Size issue">Size issue</option>
+                    <option value="Disliked product">Disliked product</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <div class="invalid-feedback" style="font-size: 11.5px;">Please select the primary reason.</div>
+                </div>
+
+                <!-- Preferred Action Dropdown -->
+                <div class="col-md-6">
+                  <label for="return-preferred-action" class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Preferred Action *</label>
+                  <select class="form-select" id="return-preferred-action" required style="font-size: 13.5px; padding: 11px 14px; border-radius: 2px;">
+                    <option value="" disabled selected>Select preferred action...</option>
+                    <option value="Exchange with same item">Exchange with same item</option>
+                    <option value="Exchange with new product">Exchange with new product</option>
+                    <option value="Refund">Refund</option>
+                  </select>
+                  <div class="invalid-feedback" style="font-size: 11.5px;">Please select your preferred resolution.</div>
+                </div>
+
+                <!-- Image Upload (Proof of wrong/damaged product) -->
+                <div class="col-12">
+                  <label class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
+                    Proof Image Upload <span style="font-weight: 400; text-transform: none; color: var(--color-text-muted);">(Recommended for damaged or wrong item)</span>
+                  </label>
+                  
+                  <div id="image-drop-area" style="border: 2px dashed var(--color-border); border-radius: 4px; padding: 24px 16px; text-align: center; background: var(--color-bg-secondary); cursor: pointer; transition: var(--transition-fast);">
+                    <input type="file" id="return-image-input" accept="image/jpeg,image/png,image/webp,image/jpg" style="display: none;">
+                    <i class="bi bi-cloud-arrow-up" style="font-size: 32px; color: var(--color-gold); display: block; margin-bottom: 8px;"></i>
+                    <p style="font-size: 13.5px; font-weight: 600; margin-bottom: 4px;">Click to browse or drag &amp; drop proof image here</p>
+                    <span style="font-size: 11.5px; color: var(--color-text-light);">Supports JPG, PNG, WebP (Max file size: 5MB)</span>
+                  </div>
+
+                  <!-- Image Preview Box -->
+                  <div id="image-preview-container" style="display: none; margin-top: 14px; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--color-border); padding: 10px 14px; border-radius: 4px;">
+                    <img id="image-preview-elem" src="" alt="Proof Preview" style="width: 60px; height: 60px; object-fit: cover; border-radius: 2px; border: 1px solid var(--color-border);">
+                    <div style="flex: 1; min-width: 0;">
+                      <div id="image-preview-name" style="font-size: 12.5px; font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">filename.jpg</div>
+                      <div id="image-preview-size" style="font-size: 11px; color: var(--color-text-light);">1.2 MB</div>
+                    </div>
+                    <button type="button" id="remove-image-btn" class="btn-outline-gold" style="padding: 4px 10px; font-size: 11px;" title="Remove image">
+                      <i class="bi bi-trash"></i> Remove
+                    </button>
+                  </div>
+                  <div id="image-error-msg" style="display: none; color: var(--color-danger); font-size: 11.5px; margin-top: 6px;"></div>
+                </div>
+
+                <!-- Additional Details -->
+                <div class="col-12">
+                  <label for="return-comments" class="form-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Additional Details / Comments (Optional)</label>
+                  <textarea id="return-comments" class="form-control" rows="3" placeholder="Please specify product name/size, or describe reason in detail..." style="font-size: 13.5px; padding: 11px 14px; border-radius: 2px;"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="col-12 mt-4">
+                  <button type="submit" id="return-submit-btn" class="btn-gold" style="width: 100%; padding: 14px; font-size: 12px; letter-spacing: 1.5px;">
+                    <span id="btn-text"><i class="bi bi-arrow-left-right me-2"></i> Submit Return / Exchange Request</span>
+                    <span id="btn-spinner" class="spinner-border spinner-border-sm ms-2" role="status" style="display: none;"></span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Sidebar / Guidelines & Tracking -->
+        <div class="col-lg-4">
+          <!-- Policy Summary Card -->
+          <div style="background: #fff; border: 1px solid var(--color-border); border-radius: 4px; padding: 28px 24px; margin-bottom: 24px;">
+            <h3 style="font-size: 17px; font-family: var(--font-serif); margin-bottom: 16px; color: var(--color-gold); display: flex; align-items: center; gap: 8px;">
+              <i class="bi bi-shield-check"></i> Atelier Exchange Policy
+            </h3>
+            <ul style="font-size: 13px; color: var(--color-text-muted); line-height: 1.7; padding-left: 18px; margin-bottom: 0;">
+              <li>Requests must be filed within <strong>14 calendar days</strong> of receiving your parcel.</li>
+              <li>Garments must remain unworn, unaltered, and with all original luxury velvet tags attached.</li>
+              <li>Damaged or defective items require clear photographic proof for expedited replacement.</li>
+              <li>Complimentary pickup is arranged for domestic Pakistan addresses via TCS Express.</li>
+            </ul>
+          </div>
+
+          <!-- Lookup / Status Tracker Card -->
+          <div style="background: #fff; border: 1px solid var(--color-border); border-radius: 4px; padding: 28px 24px;">
+            <h3 style="font-size: 17px; font-family: var(--font-serif); margin-bottom: 12px;">
+              <i class="bi bi-search me-2" style="color: var(--color-gold);"></i> Track Existing Request
+            </h3>
+            <p style="font-size: 12.5px; color: var(--color-text-muted); margin-bottom: 16px;">
+              Enter your Order ID to check real-time return or exchange progress.
+            </p>
+            <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+              <input type="text" id="lookup-order-id" placeholder="Order ID (e.g. VT-123456)" class="form-control" style="font-size: 12.5px; padding: 9px 12px; border-radius: 2px;">
+              <button id="lookup-btn" class="btn-dark" style="padding: 9px 16px; font-size: 11px; white-space: nowrap;">Track</button>
+            </div>
+            <div id="lookup-results-box" style="font-size: 12.5px;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container-custom">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4">
+          <div class="footer-logo-title">MAMOONA</div>
+          <p style="font-size: 13.5px; line-height: 1.8; color: #a8a297; margin-bottom: 24px;">
+            The pinnacle of South Asian haute couture. Handcrafting bespoke heirlooms, luxury formals, and royal men's attire for patrons across 45+ countries.
+          </p>
+          <div style="font-size: 13px; color: #bbb;">
+            <div><i class="bi bi-geo-alt me-2" style="color:var(--color-gold);"></i> Flagship Atelier: 14 Gulberg III, Lahore, Pakistan</div>
+            <div class="mt-2"><i class="bi bi-envelope me-2" style="color:var(--color-gold);"></i> concierge@Mamoona.com</div>
+            <div class="mt-2"><i class="bi bi-telephone me-2" style="color:var(--color-gold);"></i> +92 (42) 3578-9000</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="womens.html">Women's Couture</a></li>
+            <li><a href="mens.html">Men's Royal Pret</a></li>
+            <li><a href="new-arrivals.html">New Arrivals</a></li>
+            <li><a href="womens.html?cat=Kids">Kids Collection</a></li>
+            <li><a href="mens.html?cat=Shoes">Footwear &amp; Shoes</a></li>
+            <li><a href="womens.html">Luxury Velvet</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading">Client Care</h4>
+          <ul class="footer-links">
+            <li><a href="returns.html" style="color: var(--color-gold); font-weight: 600;">Return / Exchange</a></li>
+            <li><a href="about.html">Our Atelier Story</a></li>
+            <li><a href="contact.html">Concierge Inquiries</a></li>
+            <li><a href="size-guide.html">Size &amp; Fit Guide</a></li>
+            <li><a href="shipping-returns.html">Shipping &amp; Returns</a></li>
+            <li><a href="faq.html">Patron FAQs</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <h4 class="footer-heading">The VIP Atelier Guild</h4>
+          <p style="font-size: 13.5px; color: #a8a297; margin-bottom: 16px;">
+            Subscribe to receive private preview invitations, bespoke seasonal lookbooks, and an instant 10% privilege on your debut order.
+          </p>
+          <form id="footer-newsletter-form" style="display: flex; gap: 8px;">
+            <input type="email" required placeholder="Enter your email address" style="flex: 1; padding: 12px 16px; border: 1px solid #333; background: #141414; color: #fff; font-size: 13px; outline: none; border-radius: 2px;">
+            <button type="submit" class="btn-gold" style="padding: 12px 20px; font-size: 11px;">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 MAMOONA Haute Couture. All rights reserved.</div>
+        <div style="display: flex; gap: 20px; font-size: 18px;">
+          <a href="#" style="color:#857e72;"><i class="bi bi-instagram"></i></a>
+          <a href="#" style="color:#857e72;"><i class="bi bi-facebook"></i></a>
+          <a href="#" style="color:#857e72;"><i class="bi bi-pinterest"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Out Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-drawer-backdrop"></div>
+  <div class="drawer-panel" id="cart-drawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title"><i class="bi bi-bag me-2" style="color:var(--color-gold);"></i> Shopping Bag</h3>
+      <button class="icon-btn" data-close-cart aria-label="Close cart"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-items"></div>
+    <div class="drawer-footer" id="cart-drawer-footer" style="display: none;">
+      <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 16px;">
+        <span>Subtotal:</span>
+        <span id="cart-drawer-subtotal" style="color: var(--color-gold);">Rs. 0</span>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <a href="cart.html" class="btn-dark flex-fill" style="text-align:center; padding:12px 0;">View Bag</a>
+        <a href="checkout.html" class="btn-gold flex-fill" style="text-align:center; padding:12px 0;">Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Wishlist Drawer -->
+  <div class="drawer-backdrop" id="wishlist-drawer-backdrop"></div>
+  <div class="drawer-panel" id="wishlist-drawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title"><i class="bi bi-heart me-2" style="color:var(--color-rose);"></i> My Wishlist</h3>
+      <button class="icon-btn" data-close-wishlist aria-label="Close wishlist"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="drawer-body" id="wishlist-drawer-items"></div>
+  </div>
+
+  <!-- Live Search Modal -->
+  <div class="search-modal-backdrop" id="search-modal">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <i class="bi bi-search" style="color:var(--color-gold); font-size:22px;"></i>
+        <input type="text" id="search-input" placeholder="Search bridal gowns, sherwanis, peshwas, silk..." autocomplete="off">
+        <button class="icon-btn" id="search-close" aria-label="Close search"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="search-results-box" id="search-results">
+        <div style="text-align:center; padding:30px; color:var(--color-text-muted);">
+          Type above to search our artisanal couture catalog.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/data-fallback.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/returns.js"></script>
+
+  
+</body>
+</html>

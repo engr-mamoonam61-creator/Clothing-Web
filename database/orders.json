@@ -1,0 +1,70 @@
+[
+  {
+    "order_id": "VT-073141-544",
+    "customer": {
+      "name": "mamoona",
+      "email": "mamoonam61@gmail.com",
+      "phone": "03171954797",
+      "address": "Okara",
+      "city": "Okara",
+      "country": "Pakistan",
+      "postal_code": "2333"
+    },
+    "items": [
+      {
+        "product": {
+          "id": "w006",
+          "gender": "womens",
+          "name": "Meherban Raw Silk Kurta",
+          "category": "Ready-to-Wear Pret",
+          "price": 18500,
+          "description": "Effortless everyday elegance in raw silk with a subtle self-textured weave. The A-line kurta features a delicate embroidered neckline and cuff detail, paired with matching palazzo trousers.",
+          "fabric": "Raw silk kurta, Raw silk palazzo",
+          "embroidery": "Neckline embroidery, Cuff detail",
+          "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+          ],
+          "colors": [
+            {
+              "name": "Ivory",
+              "hex": "#f9f6f0"
+            },
+            {
+              "name": "Camel",
+              "hex": "#c5993a"
+            },
+            {
+              "name": "Dusty Rose",
+              "hex": "#c4877a"
+            }
+          ],
+          "image": "https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=600&q=80",
+          "isNew": true,
+          "isFeatured": false,
+          "isBestSeller": true,
+          "rating": 4.6,
+          "reviewCount": 29,
+          "sku": "VT-W006",
+          "stock": 25
+        },
+        "selectedSize": "XS",
+        "selectedColor": "Ivory",
+        "quantity": 1
+      }
+    ],
+    "subtotal": 18500,
+    "discount": 0,
+    "shippingFee": 1500,
+    "totalAmount": 20000,
+    "currency": "PKR",
+    "paymentMethod": "Cash on Delivery",
+    "orderStatus": "Confirmed",
+    "createdAt": "2026-08-18T08:17:53.145Z",
+    "database_saved": false
+  }
+]
