@@ -1,6 +1,9 @@
 # ⚜️ MAMOONA — Full-Stack Haute Couture Platform
 
+> 🌐 **Live Website:** [https://engr-mamoonam61-creator.github.io/Clothing-Web/](https://engr-mamoonam61-creator.github.io/Clothing-Web/)
+
 A complete, production-grade full-stack fashion e-commerce platform for **MAMOONA** built with:
+- **Live Deployment:** [https://engr-mamoonam61-creator.github.io/Clothing-Web/](https://engr-mamoonam61-creator.github.io/Clothing-Web/)
 - **Frontend:** HTML5, CSS3, Bootstrap 5.3, Vanilla JavaScript, Google Fonts (`Playfair Display`, `Cormorant Garamond`, `DM Sans`), Bootstrap Icons & Lucide Icons.
 - **Backend Service Layer:** Node.js + Express REST API (`/api/products`, `/api/orders`, `/api/newsletter`, `/api/contact`).
 - **Database Engine:** PHP + MySQL (PDO with UTF-8 support and JSON fallback).
